@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🧮 Googlii Scientific Calculator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="calculator-wrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Googlii</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a class="active" data-mode="basic"><i class="fa-solid fa-house"></i> Basic</a>
+                <a data-mode="scientific"><i class="fa-solid fa-flask"></i> Scientific</a>
+                <a data-mode="programmer"><i class="fa-solid fa-code"></i> Programmer</a>
+                <a data-mode="converter"><i class="fa-solid fa-arrows-rotate"></i> Converter</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+                <button id="historyToggle"><i class="fa-solid fa-clock-rotate-left"></i></button>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CALCULATOR ===== -->
+        <main class="calculator-main">
+
+            <!-- ===== HEADER ===== -->
+            <header class="calc-header">
+                <div class="calc-title">
+                    <span id="modeTitle">Basic Calculator</span>
+                    <span class="calc-status"><i class="fa-regular fa-circle"></i> Ready</span>
+                </div>
+                <div class="calc-actions">
+                    <button class="angle-toggle" id="angleToggle">DEG</button>
+                    <button class="memory-btn" id="memoryBtn"><i class="fa-solid fa-database"></i></button>
+                </div>
+            </header>
+
+            <!-- ===== DISPLAY ===== -->
+            <div class="calc-display">
+                <div class="display-memory" id="memoryDisplay">M</div>
+                <div class="display-expression" id="expression"></div>
+                <div class="display-result" id="result">0</div>
+                <div class="display-angle" id="angleDisplay">DEG</div>
+            </div>
+
+            <!-- ===== HISTORY PANEL ===== -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> History</h3>
+                    <button id="clearHistory"><i class="fa-solid fa-trash"></i></button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="empty-history">No calculations yet</p>
+                </div>
+            </div>
+
+            <!-- ===== SCIENTIFIC BUTTONS ===== -->
+            <div class="scientific-buttons" id="scientificButtons">
+                <button class="sci-btn" data-action="sin">sin</button>
+                <button class="sci-btn" data-action="cos">cos</button>
+                <button class="sci-btn" data-action="tan">tan</button>
+                <button class="sci-btn" data-action="log">log</button>
+                <button class="sci-btn" data-action="ln">ln</button>
+                <button class="sci-btn" data-action="sqrt">√</button>
+                <button class="sci-btn" data-action="square">x²</button>
+                <button class="sci-btn" data-action="cube">x³</button>
+                <button class="sci-btn" data-action="power">xⁿ</button>
+                <button class="sci-btn" data-action="factorial">x!</button>
+                <button class="sci-btn" data-action="inv">1/x</button>
+                <button class="sci-btn" data-action="pi">π</button>
+                <button class="sci-btn" data-action="e">e</button>
+                <button class="sci-btn" data-action="exp">eˣ</button>
+                <button class="sci-btn" data-action="sinh">sinh</button>
+                <button class="sci-btn" data-action="cosh">cosh</button>
+                <button class="sci-btn" data-action="tanh">tanh</button>
+                <button class="sci-btn" data-action="abs">|x|</button>
+            </div>
+
+            <!-- ===== BASIC BUTTONS ===== -->
+            <div class="buttons-grid">
+                <!-- Row 1 -->
+                <button class="btn btn-function" data-action="clear">AC</button>
+                <button class="btn btn-function" data-action="backspace"><i class="fa-solid fa-delete-left"></i></button>
+                <button class="btn btn-function" data-action="percent">%</button>
+                <button class="btn btn-operator" data-action="divide">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-number" data-value="7">7</button>
+                <button class="btn btn-number" data-value="8">8</button>
+                <button class="btn btn-number" data-value="9">9</button>
+                <button class="btn btn-operator" data-action="multiply">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-number" data-value="4">4</button>
+                <button class="btn btn-number" data-value="5">5</button>
+                <button class="btn btn-number" data-value="6">6</button>
+                <button class="btn btn-operator" data-action="subtract">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-number" data-value="1">1</button>
+                <button class="btn btn-number" data-value="2">2</button>
+                <button class="btn btn-number" data-value="3">3</button>
+                <button class="btn btn-operator" data-action="add">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-number btn-zero" data-value="0">0</button>
+                <button class="btn btn-number" data-value=".">.</button>
+                <button class="btn btn-operator btn-equal" data-action="calculate">=</button>
+            </div>
+
+            <!-- ===== CONVERTER PANEL ===== -->
+            <div class="converter-panel" id="converterPanel">
+                <div class="converter-row">
+                    <select id="convertFrom">
+                        <option value="cm">Centimeters</option>
+                        <option value="m">Meters</option>
+                        <option value="km">Kilometers</option>
+                        <option value="in">Inches</option>
+                        <option value="ft">Feet</option>
+                        <option value="yd">Yards</option>
+                        <option value="mi">Miles</option>
+                    </select>
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                    <select id="convertTo">
+                        <option value="cm">Centimeters</option>
+                        <option value="m">Meters</option>
+                        <option value="km">Kilometers</option>
+                        <option value="in">Inches</option>
+                        <option value="ft">Feet</option>
+                        <option value="yd">Yards</option>
+                        <option value="mi">Miles</option>
+                    </select>
+                </div>
+                <div class="converter-input">
+                    <input type="number" id="convertInput" placeholder="Enter value" />
+                    <button id="convertBtn">Convert</button>
+                </div>
+                <div class="converter-result" id="convertResult">0</div>
+            </div>
+
+            <!-- ===== FOOTER ===== -->
+            <footer class="calc-footer">
+                <span>© 2026 Googlii Scientific Calculator</span>
+                <span>v3.0 <i class="fa-regular fa-circle"></i></span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

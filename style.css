@@ -1,0 +1,757 @@
+/* ============================================================
+   GOOGLII SCIENTIFIC CALCULATOR - PREMIUM STYLE
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #6C63FF;
+    --primary-light: #8B83FF;
+    --primary-dark: #4A42D4;
+    --primary-gradient: linear-gradient(135deg, #6C63FF, #4A42D4);
+    --accent: #FF6B9D;
+    --accent-light: #FF8EB5;
+    --bg: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-card: #1a1a3e;
+    --bg-hover: #2a2a5e;
+    --text: #ffffff;
+    --text-secondary: #a78bfa;
+    --text-muted: #6b6b8a;
+    --shadow: 0 20px 60px rgba(108, 99, 255, 0.25);
+    --radius: 20px;
+    --transition: 0.3s ease;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    padding: 20px;
+}
+
+/* ============================================================
+   WRAPPER
+   ============================================================ */
+.calculator-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    min-height: 600px;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+    width: 200px;
+    background: var(--bg-card);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin-bottom: 20px;
+}
+
+.sidebar-brand i {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.sidebar-brand span {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(108, 99, 255, 0.08);
+    color: var(--text);
+}
+
+.sidebar-nav a.active {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--text);
+    border-left: 3px solid var(--primary);
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.sidebar-footer {
+    display: flex;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-footer button {
+    flex: 1;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: none;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 16px;
+}
+
+.sidebar-footer button:hover {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--text);
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+.calculator-main {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.calc-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.calc-title span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.calc-title .calc-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.calc-title .calc-status i {
+    color: #22c55e;
+    font-size: 8px;
+    margin-right: 4px;
+}
+
+.calc-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.calc-actions button {
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.calc-actions button:hover {
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--text);
+}
+
+.angle-toggle.active {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+/* ============================================================
+   DISPLAY
+   ============================================================ */
+.calc-display {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.display-memory {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.display-memory.show {
+    opacity: 1;
+}
+
+.display-angle {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.display-expression {
+    font-size: 15px;
+    color: var(--text-secondary);
+    min-height: 24px;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    opacity: 0.7;
+}
+
+.display-result {
+    font-family: 'Orbitron', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text);
+    transition: var(--transition);
+    width: 100%;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.display-result.error {
+    color: #ff4d6d;
+    font-size: 28px;
+}
+
+/* ============================================================
+   HISTORY
+   ============================================================ */
+.history-panel {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.history-panel.open {
+    max-height: 250px;
+    opacity: 1;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.history-header h3 {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.history-header h3 i {
+    color: var(--primary);
+    margin-right: 6px;
+}
+
+.history-header button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.history-header button:hover {
+    color: #ff4d6d;
+}
+
+.history-list {
+    max-height: 170px;
+    overflow-y: auto;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.history-item:hover {
+    color: var(--text);
+    padding-left: 6px;
+}
+
+.history-item .h-result {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.empty-history {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 16px 0;
+}
+
+/* ============================================================
+   SCIENTIFIC BUTTONS
+   ============================================================ */
+.scientific-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin-bottom: 6px;
+    display: none;
+}
+
+.scientific-buttons.active {
+    display: grid;
+}
+
+.sci-btn {
+    padding: 8px 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sci-btn:hover {
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   BUTTONS GRID
+   ============================================================ */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 18px 8px;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.04);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.btn:active::after {
+    opacity: 1;
+}
+
+.btn-number {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+.btn-number:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.btn-operator {
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--primary-light);
+}
+
+.btn-operator:hover {
+    background: rgba(108, 99, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-function {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.btn-function:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+.btn-equal {
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 28px;
+}
+
+.btn-equal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.4);
+}
+
+.btn-zero {
+    grid-column: span 1;
+}
+
+/* ============================================================
+   CONVERTER
+   ============================================================ */
+.converter-panel {
+    display: none;
+    padding: 16px;
+    background: var(--bg);
+    border-radius: 16px;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.converter-panel.active {
+    display: flex;
+}
+
+.converter-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.converter-row select {
+    flex: 1;
+    padding: 10px 14px;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.converter-row select:focus {
+    border-color: var(--primary);
+}
+
+.converter-row i {
+    color: var(--text-muted);
+    font-size: 18px;
+}
+
+.converter-input {
+    display: flex;
+    gap: 12px;
+}
+
+.converter-input input {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 16px;
+    outline: none;
+}
+
+.converter-input input:focus {
+    border-color: var(--primary);
+}
+
+.converter-input input::placeholder {
+    color: var(--text-muted);
+}
+
+.converter-input button {
+    padding: 12px 24px;
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.converter-input button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108, 99, 255, 0.3);
+}
+
+.converter-result {
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.calc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.calc-footer i {
+    color: #22c55e;
+    font-size: 8px;
+    margin-left: 4px;
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+body.light-mode {
+    --bg: #f4f0fa;
+    --bg-secondary: #ffffff;
+    --bg-card: #ede8f5;
+    --bg-hover: #ddd6e8;
+    --text: #1a1228;
+    --text-secondary: #6d28d9;
+    --text-muted: #8b8fa7;
+    --shadow: 0 20px 60px rgba(108, 99, 255, 0.12);
+}
+
+body.light-mode .btn-number {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+body.light-mode .btn-number:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .btn-function {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .btn-function:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+body.light-mode .calc-display,
+body.light-mode .history-panel,
+body.light-mode .converter-panel {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-mode .converter-input input,
+body.light-mode .converter-row select {
+    background: var(--bg);
+}
+
+body.light-mode .converter-result {
+    background: var(--bg);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .calculator-wrapper {
+        flex-direction: column;
+        max-width: 500px;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .sidebar-brand {
+        padding-bottom: 0;
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        gap: 6px;
+        flex: 1;
+        justify-content: center;
+    }
+
+    .sidebar-nav a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .sidebar-nav a span {
+        display: none;
+    }
+
+    .sidebar-footer {
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .scientific-buttons {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .calculator-main {
+        padding: 16px;
+    }
+
+    .calc-display {
+        padding: 14px 16px;
+        min-height: 90px;
+    }
+
+    .display-result {
+        font-size: 30px;
+    }
+
+    .btn {
+        padding: 14px 6px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+
+    .buttons-grid {
+        gap: 8px;
+    }
+
+    .scientific-buttons {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+
+    .sci-btn {
+        font-size: 11px;
+        padding: 6px 4px;
+    }
+
+    .converter-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .converter-row i {
+        transform: rotate(90deg);
+    }
+
+    .calc-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .calc-title {
+        flex-wrap: wrap;
+    }
+}
